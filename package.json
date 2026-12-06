@@ -31,7 +31,7 @@
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
         "@types/node": "^26.6.11",
-        "mdsvex": "^0.12.8",
+        "mdsvex": "^1.2.0",
         "oxfmt": "^0.80.0",
         "prism-themes": "^1.9.0",
         "rehype-autolink-headings": "^7.1.0",
