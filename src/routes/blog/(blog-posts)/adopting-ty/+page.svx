@@ -31,7 +31,7 @@ Well, a year and a half has passed since that was said and Astral has been busy 
 Enter ty, their third major offering, which promises to be a lightning-fast type checker.
 
 Great, so we can just pop Pyright out and shove ty in its place, right?
-Not so fast, there are a few things to consider when adopting *early beta* software like ty.
+Not so fast, there are a few things to consider when adopting _early beta_ software like ty.
 
 ## ty vs Pyright
 
@@ -84,10 +84,11 @@ Interestingly enough, replace `Iterable[int]` with `Sequence[int]` and ty is hap
 
 ## ty pre-commit hook
 
-> [!NOTE]
-> **Update June 17, 2026**:
-> There is now an [official ty pre-commit hook](https://github.com/astral-sh/ty-pre-commit).
-> The section below is outdated.
+:::note
+*Update June 17, 2026*:
+There is now an [official ty pre-commit hook](https://github.com/astral-sh/ty-pre-commit).
+The section below is outdated.
+:::
 
 As of writing, the ty team still hasn't added a pre-commit hook definition to their repo, and might not even get around to it before the stable release.
 Looking at [astral-sh/ty#269](https://github.com/astral-sh/ty/issues/269), though, there seems to be hope.

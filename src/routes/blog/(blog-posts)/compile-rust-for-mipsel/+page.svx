@@ -49,13 +49,15 @@ fn main() {
 
 ## Step 1: Get the cross-compilation toolchain
 
-> [!NOTE]
-> I'm using musl as the C standard library here.
-> You can try your luck with glibc, but that's on you to figure out.
+:::note
+I'm using musl as the C standard library here.
+You can try your luck with glibc, but that's on you to figure out.
+:::
 
-> [!NOTE]
-> Since my MIPS CPU is little-endian, I'm using the `mipsel` target and toolchain.
-> If you have a big-endian MIPS CPU, use `mips` instead for the target and cross-compilation toolchain.
+:::note
+Since my MIPS CPU is little-endian, I'm using the `mipsel` target and toolchain.
+If you have a big-endian MIPS CPU, use `mips` instead for the target and cross-compilation toolchain.
+:::
 
 To link Rust code for MIPS, you'll need a cross-compilation toolchain.
 [musl.cc](https://musl.cc/) conveniently provides precompiled toolchains for various targets,
@@ -65,9 +67,9 @@ That toolchain name means:
 
 - `mipsel`: A MIPS little-endian CPU
 - `linux`: running a Linux OS
-- `muslsf`: using the musl C standard library and **soft float**
+- `muslsf`: using the musl C standard library and *soft float*
 
-You *could* download it, extract it, add the `bin` directory to your `PATH`, and so on,
+You _could_ download it, extract it, add the `bin` directory to your `PATH`, and so on,
 but here's a Dockerfile that does the work for you without cluttering your pristine system (you did clear out your downloads folder in the last year, right?).
 
 ```dockerfile
@@ -75,15 +77,15 @@ but here's a Dockerfile that does the work for you without cluttering your prist
 FROM rust:1
 
 # Install the cross-compilation toolchain.
-RUN apt update \\\
-    && apt install -y --no-install-recommends curl ca-certificates tar \\\
+RUN apt update \
+    && apt install -y --no-install-recommends curl ca-certificates tar \
     && rm -rf /var/lib/apt/lists/*
 
 ARG TOOLCHAIN_ROOT=/opt/toolchains
 ARG TOOLCHAIN=mipsel-linux-muslsf-cross
 ARG LINKER=mipsel-linux-muslsf-gcc
 
-RUN mkdir -p ${TOOLCHAIN_ROOT} \\\
+RUN mkdir -p ${TOOLCHAIN_ROOT} \
     && curl -fsSL https://musl.cc/${TOOLCHAIN}.tgz | tar -xzf - -C ${TOOLCHAIN_ROOT}
 
 ENV PATH="${TOOLCHAIN_ROOT}/${TOOLCHAIN}/bin:${PATH}"

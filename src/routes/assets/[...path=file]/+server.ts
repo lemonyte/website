@@ -1,6 +1,8 @@
 import { env } from "cloudflare:workers";
 
-export const GET = async ({ params, request }) => {
+import type { RequestHandler } from "./$types";
+
+export const GET: RequestHandler = async ({ params, request }) => {
     const obj = await env.MEDIA.get(params.path, { onlyIf: request.headers });
     if (obj === null) {
         return new Response("Not Found", { status: 404 });

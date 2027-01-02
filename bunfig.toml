@@ -1,0 +1,9 @@
+[fmt]
+printWidth = 120
+tabWidth = 4
+sortImports = true
+sortPackageJson = true
+
+[[fmt.overrides]]
+files = ["*.yaml", "*.yml", "*.md"]
+options = { tabWidth = 2 }

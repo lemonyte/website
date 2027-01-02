@@ -3,9 +3,11 @@ import { GITHUB_TOKEN } from "$app/env/private";
 import { githubUsername, pinnedRepoCount } from "#lib/config.ts";
 import { getPinnedRepos } from "#lib/repos.ts";
 
+import type { RequestHandler } from "./$types";
+
 export const prerender = false;
 
-export const GET = async ({ fetch, request }) => {
+export const GET: RequestHandler = async ({ fetch, request }) => {
     const cache = await caches.open("gh-api");
     const cached = await cache.match(request);
     if (cached) {

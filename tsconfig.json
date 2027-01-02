@@ -1,10 +1,11 @@
 {
     "extends": "$app/tsconfig",
+    "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
     "compilerOptions": {
         "checkJs": false,
         "sourceMap": true,
         "strict": true,
-        "types": ["$app/types", "./src/worker-configuration.d.ts", "node"]
+        "types": ["$app/types", "node"]
     },
-    "include": ["src", "vite.config.ts"]
+    "include": ["src", "vite.config.ts", "cloudflare.config.ts", ".cloudflare/types"]
 }
