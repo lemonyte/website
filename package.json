@@ -43,7 +43,7 @@
         "svelte-check": "^4.8.2",
         "svelte-toc": "^0.7.0",
         "tailwindcss": "^4.3.5",
-        "typescript": "^6.0.3",
+        "typescript": "^7.1.2",
         "vite": "^8.4.6",
         "wrangler": "^4.177.0"
     }
